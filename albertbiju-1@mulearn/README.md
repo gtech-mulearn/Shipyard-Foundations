@@ -1,0 +1,1 @@
+Myself Albert Biju , I am an 3rd Year Computer science and Enginnerring Student studying in St Josephs College of Engineering, Palai. I have vivid Knowledge in quiet a few Domains Techincal and Non-Technical. Jack of All Trades But Master of None.
