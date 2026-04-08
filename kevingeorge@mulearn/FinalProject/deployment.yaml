@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: finalproject-deployment
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: final-app
+  template:
+    metadata:
+      labels:
+        app: final-app
+    spec:
+      containers:
+      - name: final-app
+        image: final-app
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 80
+        env:
+        - name: STUDENT_NAME
+          value: "Kevin George"
