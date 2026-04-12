@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My DevOps Journey | Arnav Manesh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables */
+        :root {
+            --bg-color: #050b14;
+            --primary-glow: #3b82f6;
+            --secondary-glow: #8b5cf6;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-hover: rgba(255, 255, 255, 0.06);
+            --card-radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Base Setup */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 15% 10%, rgba(59, 130, 246, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.15) 0%, transparent 40%);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #60a5fa, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-up {
+            opacity: 0; /* Hidden by default, shown by JS or Animation */
+            animation: fadeInUp 0.8s ease-out forwards;
+            animation-play-state: paused;
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+
+        /* Glassmorphism Utility */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--card-radius);
+            padding: 2rem;
+            transition: var(--transition);
+            position: relative;
+            z-index: 1;
+        }
+
+        .glass-card:hover {
+            background: var(--glass-hover);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px -10px rgba(59, 130, 246, 0.2);
+            border-color: rgba(96, 165, 250, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 100vh;
+            padding: 8rem 0 4rem;
+            gap: 4rem;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 540px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
+            filter: brightness(1.1);
+        }
+
+        .hero-card {
+            flex: 0 1 400px;
+            position: relative;
+        }
+
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(135deg, var(--primary-glow), var(--secondary-glow));
+            filter: blur(20px);
+            opacity: 0.3;
+            border-radius: var(--card-radius);
+            z-index: 0;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background-color: #10b981;
+            border-radius: 50%;
+            margin-right: 8px;
+            box-shadow: 0 0 10px #10b981;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .info-label {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .info-value {
+            font-weight: 600;
+            font-family: monospace;
+            font-size: 1rem;
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Grid Layouts */
+        .assignments-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 2rem;
+        }
+
+        .final-project-card {
+            grid-column: 1 / -1; 
+            background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+            border-top: 2px solid #3b82f6;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .card-icon {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            background: rgba(59, 130, 246, 0.1);
+            padding: 0.5rem;
+            border-radius: 8px;
+            color: #60a5fa;
+        }
+
+        ul.task-list {
+            list-style: none;
+            color: var(--text-muted);
+        }
+
+        ul.task-list li {
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        ul.task-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #8b5cf6;
+        }
+
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-item {
+            text-align: center;
+        }
+
+        .feature-item .card-icon {
+            display: inline-block;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--glass-border);
+            padding: 3rem 0;
+            text-align: center;
+            color: var(--text-muted);
+            margin-top: 4rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+            font-size: 0.875rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 6rem;
+                justify-content: center;
+            }
+            .hero p {
+                margin: 0 auto 2.5rem;
+            }
+            .hero-card {
+                width: 100%;
+                max-width: 500px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .assignments-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-header h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="hero animate-up">
+            <div class="hero-content">
+                <h1>My <span class="gradient-text">DevOps Journey</span></h1>
+                <p>A comprehensive log of my transformation from basic version control in Git to deploying self-healing containerized applications on Kubernetes.</p>
+                <a href="#assignments" class="btn btn-primary">View Projects</a>
+            </div>
+            
+            <div class="hero-card">
+                <div class="glass-card">
+                    <div class="info-row">
+                        <span class="info-label">System Status</span>
+                        <span class="info-value"><span class="status-indicator"></span>Active</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Live Pod Name</span>
+                        <span class="info-value gradient-text" id="pod-name">Loading...</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Student Name</span>
+                        <span class="info-value">Arnav Manesh</span>
+                    </div>
+                    <div class="info-row">
+    <span class="info-label">Replicas</span>
+    <span class="info-value">3 Pods Running</span>
+</div>
+                </div>
+            </div>
+        </header>
+
+        <section id="assignments">
+            <div class="section-header animate-up">
+                <h2>Project Assignments</h2>
+                <p style="color: var(--text-muted);">Step-by-step implementation of modern infrastructure.</p>
+            </div>
+
+            <div class="assignments-grid">
+                <div class="glass-card animate-up delay-1">
+                    <div class="card-header">
+                        <div class="card-icon">📚</div>
+                        <h3>Task 1: Git & GitHub</h3>
+                    </div>
+                    <ul class="task-list">
+                        <li>Forked repository</li>
+                        <li>Created Pull Requests (PR)</li>
+                        <li>Learned distributed version control workflows</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card animate-up delay-1">
+                    <div class="card-header">
+                        <div class="card-icon">🐳</div>
+                        <h3>Task 2: Docker</h3>
+                    </div>
+                    <ul class="task-list">
+                        <li>Containerized application using Dockerfile</li>
+                        <li>Built custom images</li>
+                        <li>Ran containers locally</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card animate-up delay-2">
+                    <div class="card-header">
+                        <div class="card-icon">⚡</div>
+                        <h3>Task 3: CI/CD Pipeline</h3>
+                    </div>
+                    <ul class="task-list">
+                        <li>Utilized GitHub Actions</li>
+                        <li>Automated build processes</li>
+                        <li>Deployed static website via GitHub Pages</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card animate-up delay-2">
+                    <div class="card-header">
+                        <div class="card-icon">☸️</div>
+                        <h3>Task 4: Kubernetes (KIND)</h3>
+                    </div>
+                    <ul class="task-list">
+                        <li>Created Deployment & Service YAML files</li>
+                        <li>Provisioned local cluster with KIND</li>
+                        <li>Exposed application using NodePort</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card final-project-card animate-up delay-3">
+                    <div class="card-header">
+                        <div class="card-icon">🚀</div>
+                        <h3>Final Project: Production Simulation</h3>
+                    </div>
+                    <ul class="task-list">
+                        <li>Built a fully scalable web application</li>
+                        <li>Integrated Docker containerization with Kubernetes orchestration</li>
+                        <li>Configured 3 running replicas for high availability</li>
+                        <li>Implemented self-healing pods (automatic restarts on failure)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="animate-up">
+            <div class="section-header">
+                <h2>Core Competencies</h2>
+            </div>
+            
+            <div class="features-grid">
+                <div class="glass-card feature-item">
+                    <div class="card-icon">📦</div>
+                    <h3>Dockerized Apps</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem;">Consistent environments across development, testing, and production.</p>
+                </div>
+                <div class="glass-card feature-item">
+                    <div class="card-icon">⚙️</div>
+                    <h3>CI/CD Automation</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem;">Automated testing and deployment pipelines to reduce manual errors.</p>
+                </div>
+                <div class="glass-card feature-item">
+                    <div class="card-icon">🚢</div>
+                    <h3>K8s Deployment</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem;">Declarative configuration and automated rollouts/rollbacks.</p>
+                </div>
+                <div class="glass-card feature-item">
+                    <div class="card-icon">🛡️</div>
+                    <h3>Self-Healing</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem;">Automated replacement and rescheduling of failed containers.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="animate-up">
+            <p>&copy; 2026 Arnav Manesh. All rights reserved.</p>
+            <div class="tech-stack">
+                <span>Built with:</span>
+                <span class="gradient-text">Docker</span>
+                <span class="gradient-text">Kubernetes</span>
+                <span class="gradient-text">GitHub Actions</span>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const podNameElement = document.getElementById("pod-name");
+            const hostname = window.location.hostname || "local-dev-environment";
+            podNameElement.textContent = hostname;
+
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                        // Add a class to ensure it stays visible once animated
+                        entry.target.style.opacity = '1';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.animate-up').forEach((el) => {
+                observer.observe(el);
+            });
+        });
+        
+    </script>
+</body>
+</html>
